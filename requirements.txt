@@ -7,4 +7,4 @@ jupyter==1.1.1
 nbconvert==7.17.2
 nbformat==5.11.1
 ipykernel==7.3.0
-pytest==8.4.2
+pytest==9.0.3
