@@ -36,6 +36,13 @@ def remove_assignment_mismatches(df: pd.DataFrame, group_col: str, variant_col: 
     return df.loc[ok].copy(), report
 
 
+def users_with_mismatches(df: pd.DataFrame, group_col: str, variant_col: str, user_col: str,
+                          expected: dict[str, str]) -> set:
+    """IDs of users who have at least one row where the page did not match their group."""
+    bad = df[variant_col] != df[group_col].map(expected)
+    return set(df.loc[bad, user_col])
+
+
 def deduplicate_users(df: pd.DataFrame, user_col: str, time_col: str | None = None
                       ) -> tuple[pd.DataFrame, dict]:
     """Keep one row per user: the first exposure if a timestamp is given."""

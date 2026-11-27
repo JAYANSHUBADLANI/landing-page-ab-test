@@ -45,8 +45,8 @@ That repository has no country file, so the planned country breakdown is skipped
 ## Step 1: cleaning
 
 Each group should only ever see its own page. Some rows broke that rule, which
-means the tracking or the page routing misfired for those visits. We cannot
-say which page actually influenced those visitors, so the rows are removed.
+means the tracking or the page routing misfired for those visits. The wrong
+rows are removed, and each of those visitors keeps their one correct row.
 
 | What was removed | Rows | Why |
 |---|---|---|
@@ -61,6 +61,12 @@ the mismatched rows: those visitors had one correct visit and one wrong one.
 After dropping the mismatches only 1 user still appeared twice. The
 number of unique visitors lost in cleaning is 0, so every person in
 the test is still counted once.
+
+Those visitors did see both pages, though, so their outcome is not a clean
+read of either one. As a check, dropping all 3,893 of them leaves 286,691
+users: conversion is 12.02% old vs 11.87% new, the 95% range for the
+change is -0.38 to +0.09 points and p = 0.23. The conclusion below does
+not change.
 
 ## Step 2: can the split be trusted?
 
@@ -157,6 +163,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.run_analysis
+pytest -q tests
 ```
 
 This downloads the data if it is missing, writes `reports/results.json`, the
@@ -175,4 +182,5 @@ src/run_analysis.py            end to end pipeline and charts
 src/render_readme.py           fills the README from results.json
 reports/results.json           every number in this README
 reports/figures/               charts
+tests/                         unit tests for src/ab_test.py
 ```

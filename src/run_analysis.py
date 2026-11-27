@@ -19,7 +19,8 @@ import numpy as np
 import pandas as pd
 
 from src.ab_test import (SEED, analyze_ab_test, deduplicate_users,
-                         power_two_proportions, remove_assignment_mismatches)
+                         power_two_proportions, remove_assignment_mismatches,
+                         two_proportion_test, users_with_mismatches)
 from src.render_readme import render
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,16 @@ def main() -> dict:
     daily = res.pop("_daily")
     daily.to_csv(ROOT / "reports" / "daily_summary.csv")
     res["cleaning"] = cleaning
+
+    # Robustness: users with a mismatched row saw both pages, so drop them entirely
+    exposed = users_with_mismatches(raw, "group", "landing_page", "user_id",
+                                    {"control": "old_page", "treatment": "new_page"})
+    strict = clean[~clean.user_id.isin(exposed)]
+    yc = strict.loc[strict.group == "control", "converted"]
+    yt = strict.loc[strict.group == "treatment", "converted"]
+    res["robustness_drop_both_pages"] = {
+        "users_dropped": int(len(exposed)), "rows_left": int(len(strict)),
+        **two_proportion_test(int(yc.sum()), len(yc), int(yt.sum()), len(yt), ALPHA)}
 
     fig_conversion(res, FIG / "conversion_by_group.png")
     fig_daily(daily, res, FIG / "daily_conversion_trend.png")

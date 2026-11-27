@@ -21,6 +21,7 @@ def pts(x: float, d: int = 2) -> str:
 def values(res: dict) -> dict:
     t, p, c, s = res["test"], res["power"], res["cleaning"], res["srm"]
     tr, du = res["trend"], res["duration"]
+    rb = res["robustness_drop_both_pages"]
     br = {(r["group"], r["landing_page"]): r["rows"] for r in c["mismatch_breakdown"]}
     return {
         "raw_rows": f"{c['raw_rows']:,}",
@@ -58,6 +59,9 @@ def values(res: dict) -> dict:
         "first_half": pts(tr["first_half_mean_diff"]), "second_half": pts(tr["second_half_mean_diff"]),
         "slope": f"{tr['slope_per_day'] * 100:+.3f}", "slope_p": f"{tr['slope_p_value']:.2f}",
         "verdict": res["decision"]["verdict"].upper(),
+        "rb_users": f"{rb['users_dropped']:,}", "rb_rows": f"{rb['rows_left']:,}",
+        "rb_rate_c": pct(rb["rate_control"]), "rb_rate_t": pct(rb["rate_treatment"]),
+        "rb_lo": pts(rb["abs_ci"][0]), "rb_hi": pts(rb["abs_ci"][1]), "rb_p": f"{rb['p_value']:.2f}",
     }
 
 

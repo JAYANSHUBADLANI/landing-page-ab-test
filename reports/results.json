@@ -114,5 +114,33 @@
     "rows_removed_total": 3894,
     "users_lost": 0,
     "segment_breakdown": "skipped: the source repository has no countries.csv"
+  },
+  "robustness_drop_both_pages": {
+    "users_dropped": 3893,
+    "rows_left": 286691,
+    "rate_control": 0.12017335110577627,
+    "rate_treatment": 0.11872550523717207,
+    "ci_control": [
+      0.11848975370956265,
+      0.1218569485019899
+    ],
+    "ci_treatment": [
+      0.11705131749536192,
+      0.12039969297898222
+    ],
+    "abs_lift": -0.0014478458686042056,
+    "rel_lift": -0.012047977819390385,
+    "abs_ci": [
+      -0.0038221678323160937,
+      0.0009264760951076824
+    ],
+    "rel_ci": [
+      -0.03180545268269861,
+      0.007709497043917836
+    ],
+    "z": -1.1951724222025513,
+    "p_value": 0.232019670931933,
+    "alpha": 0.05,
+    "significant": false
   }
 }
